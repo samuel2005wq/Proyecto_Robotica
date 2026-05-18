@@ -1,0 +1,5314 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="aws_like_warehouse_world">
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gravity>0 0 -9.81</gravity>
+
+    <scene>
+      <ambient>0.46 0.46 0.46 1</ambient>
+      <background>0.78 0.80 0.84 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="warehouse_sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 18 0 0 0</pose>
+      <diffuse>0.48 0.48 0.48 1</diffuse>
+      <specular>0.04 0.04 0.04 1</specular>
+      <direction>-0.30 0.15 -1.0</direction>
+    </light>
+
+    <model name="ceiling_lamp_1_fixture">
+      <static>true</static>
+      <pose>-8 -5 3.15 0 0 0</pose>
+      <link name="ceiling_lamp_1_fixture_link">
+        
+        <visual name="ceiling_lamp_1_fixture_visual">
+          <geometry>
+            <box>
+              <size>1.7 0.22 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.75 0.75 0.72 1</ambient>
+            <diffuse>0.86 0.86 0.82 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ceiling_lamp_1_glow">
+      <static>true</static>
+      <pose>-8 -5 3.08 0 0 0</pose>
+      <link name="ceiling_lamp_1_glow_link">
+        
+        <visual name="ceiling_lamp_1_glow_visual">
+          <geometry>
+            <box>
+              <size>1.4 0.12 0.025</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.85 0.82 0.55 1</ambient>
+            <diffuse>1.0 0.92 0.55 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0.55 0.48 0.20 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="ceiling_lamp_1_light" type="point">
+      <pose>-8 -5 3.0 0 0 0</pose>
+      <diffuse>0.62 0.60 0.54 1</diffuse>
+      <specular>0.06 0.06 0.06 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.95</constant>
+        <linear>0.025</linear>
+        <quadratic>0.004</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="ceiling_lamp_2_fixture">
+      <static>true</static>
+      <pose>-8 5 3.15 0 0 0</pose>
+      <link name="ceiling_lamp_2_fixture_link">
+        
+        <visual name="ceiling_lamp_2_fixture_visual">
+          <geometry>
+            <box>
+              <size>1.7 0.22 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.75 0.75 0.72 1</ambient>
+            <diffuse>0.86 0.86 0.82 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ceiling_lamp_2_glow">
+      <static>true</static>
+      <pose>-8 5 3.08 0 0 0</pose>
+      <link name="ceiling_lamp_2_glow_link">
+        
+        <visual name="ceiling_lamp_2_glow_visual">
+          <geometry>
+            <box>
+              <size>1.4 0.12 0.025</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.85 0.82 0.55 1</ambient>
+            <diffuse>1.0 0.92 0.55 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0.55 0.48 0.20 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="ceiling_lamp_2_light" type="point">
+      <pose>-8 5 3.0 0 0 0</pose>
+      <diffuse>0.62 0.60 0.54 1</diffuse>
+      <specular>0.06 0.06 0.06 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.95</constant>
+        <linear>0.025</linear>
+        <quadratic>0.004</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="ceiling_lamp_3_fixture">
+      <static>true</static>
+      <pose>8 -5 3.15 0 0 0</pose>
+      <link name="ceiling_lamp_3_fixture_link">
+        
+        <visual name="ceiling_lamp_3_fixture_visual">
+          <geometry>
+            <box>
+              <size>1.7 0.22 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.75 0.75 0.72 1</ambient>
+            <diffuse>0.86 0.86 0.82 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ceiling_lamp_3_glow">
+      <static>true</static>
+      <pose>8 -5 3.08 0 0 0</pose>
+      <link name="ceiling_lamp_3_glow_link">
+        
+        <visual name="ceiling_lamp_3_glow_visual">
+          <geometry>
+            <box>
+              <size>1.4 0.12 0.025</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.85 0.82 0.55 1</ambient>
+            <diffuse>1.0 0.92 0.55 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0.55 0.48 0.20 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="ceiling_lamp_3_light" type="point">
+      <pose>8 -5 3.0 0 0 0</pose>
+      <diffuse>0.62 0.60 0.54 1</diffuse>
+      <specular>0.06 0.06 0.06 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.95</constant>
+        <linear>0.025</linear>
+        <quadratic>0.004</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="ceiling_lamp_4_fixture">
+      <static>true</static>
+      <pose>8 5 3.15 0 0 0</pose>
+      <link name="ceiling_lamp_4_fixture_link">
+        
+        <visual name="ceiling_lamp_4_fixture_visual">
+          <geometry>
+            <box>
+              <size>1.7 0.22 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.75 0.75 0.72 1</ambient>
+            <diffuse>0.86 0.86 0.82 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ceiling_lamp_4_glow">
+      <static>true</static>
+      <pose>8 5 3.08 0 0 0</pose>
+      <link name="ceiling_lamp_4_glow_link">
+        
+        <visual name="ceiling_lamp_4_glow_visual">
+          <geometry>
+            <box>
+              <size>1.4 0.12 0.025</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.85 0.82 0.55 1</ambient>
+            <diffuse>1.0 0.92 0.55 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0.55 0.48 0.20 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="ceiling_lamp_4_light" type="point">
+      <pose>8 5 3.0 0 0 0</pose>
+      <diffuse>0.62 0.60 0.54 1</diffuse>
+      <specular>0.06 0.06 0.06 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.95</constant>
+        <linear>0.025</linear>
+        <quadratic>0.004</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="ceiling_lamp_center_fixture">
+      <static>true</static>
+      <pose>0 0 3.15 0 0 0</pose>
+      <link name="ceiling_lamp_center_fixture_link">
+        
+        <visual name="ceiling_lamp_center_fixture_visual">
+          <geometry>
+            <box>
+              <size>1.7 0.22 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.75 0.75 0.72 1</ambient>
+            <diffuse>0.86 0.86 0.82 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="ceiling_lamp_center_glow">
+      <static>true</static>
+      <pose>0 0 3.08 0 0 0</pose>
+      <link name="ceiling_lamp_center_glow_link">
+        
+        <visual name="ceiling_lamp_center_glow_visual">
+          <geometry>
+            <box>
+              <size>1.4 0.12 0.025</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.85 0.82 0.55 1</ambient>
+            <diffuse>1.0 0.92 0.55 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0.55 0.48 0.20 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="ceiling_lamp_center_light" type="point">
+      <pose>0 0 3.0 0 0 0</pose>
+      <diffuse>0.62 0.60 0.54 1</diffuse>
+      <specular>0.06 0.06 0.06 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.95</constant>
+        <linear>0.025</linear>
+        <quadratic>0.004</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="warehouse_floor_base">
+      <static>true</static>
+      <pose>0 0 -0.035 0 0 0</pose>
+      <link name="warehouse_floor_base_link">
+        
+        <collision name="warehouse_floor_base_collision">
+          <geometry>
+            <box>
+              <size>32 24 0.07</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="warehouse_floor_base_visual">
+          <geometry>
+            <box>
+              <size>32 24 0.07</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.46 0.46 0.46 1</ambient>
+            <diffuse>0.58 0.58 0.58 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_0">
+      <static>true</static>
+      <pose>-11.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_0_link">
+        
+        <visual name="floor_tile_0_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_1">
+      <static>true</static>
+      <pose>-11.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_1_link">
+        
+        <visual name="floor_tile_1_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_2">
+      <static>true</static>
+      <pose>-11.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_2_link">
+        
+        <visual name="floor_tile_2_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_3">
+      <static>true</static>
+      <pose>-11.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_3_link">
+        
+        <visual name="floor_tile_3_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_4">
+      <static>true</static>
+      <pose>-11.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_4_link">
+        
+        <visual name="floor_tile_4_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_5">
+      <static>true</static>
+      <pose>-11.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_5_link">
+        
+        <visual name="floor_tile_5_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_6">
+      <static>true</static>
+      <pose>-11.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_6_link">
+        
+        <visual name="floor_tile_6_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_7">
+      <static>true</static>
+      <pose>-11.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_7_link">
+        
+        <visual name="floor_tile_7_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_8">
+      <static>true</static>
+      <pose>-11.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_8_link">
+        
+        <visual name="floor_tile_8_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_9">
+      <static>true</static>
+      <pose>-9.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_9_link">
+        
+        <visual name="floor_tile_9_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_10">
+      <static>true</static>
+      <pose>-9.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_10_link">
+        
+        <visual name="floor_tile_10_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_11">
+      <static>true</static>
+      <pose>-9.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_11_link">
+        
+        <visual name="floor_tile_11_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_12">
+      <static>true</static>
+      <pose>-9.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_12_link">
+        
+        <visual name="floor_tile_12_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_13">
+      <static>true</static>
+      <pose>-9.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_13_link">
+        
+        <visual name="floor_tile_13_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_14">
+      <static>true</static>
+      <pose>-9.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_14_link">
+        
+        <visual name="floor_tile_14_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_15">
+      <static>true</static>
+      <pose>-9.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_15_link">
+        
+        <visual name="floor_tile_15_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_16">
+      <static>true</static>
+      <pose>-9.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_16_link">
+        
+        <visual name="floor_tile_16_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_17">
+      <static>true</static>
+      <pose>-9.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_17_link">
+        
+        <visual name="floor_tile_17_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_18">
+      <static>true</static>
+      <pose>-7.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_18_link">
+        
+        <visual name="floor_tile_18_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_19">
+      <static>true</static>
+      <pose>-7.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_19_link">
+        
+        <visual name="floor_tile_19_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_20">
+      <static>true</static>
+      <pose>-7.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_20_link">
+        
+        <visual name="floor_tile_20_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_21">
+      <static>true</static>
+      <pose>-7.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_21_link">
+        
+        <visual name="floor_tile_21_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_22">
+      <static>true</static>
+      <pose>-7.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_22_link">
+        
+        <visual name="floor_tile_22_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_23">
+      <static>true</static>
+      <pose>-7.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_23_link">
+        
+        <visual name="floor_tile_23_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_24">
+      <static>true</static>
+      <pose>-7.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_24_link">
+        
+        <visual name="floor_tile_24_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_25">
+      <static>true</static>
+      <pose>-7.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_25_link">
+        
+        <visual name="floor_tile_25_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_26">
+      <static>true</static>
+      <pose>-7.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_26_link">
+        
+        <visual name="floor_tile_26_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_27">
+      <static>true</static>
+      <pose>-5.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_27_link">
+        
+        <visual name="floor_tile_27_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_28">
+      <static>true</static>
+      <pose>-5.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_28_link">
+        
+        <visual name="floor_tile_28_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_29">
+      <static>true</static>
+      <pose>-5.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_29_link">
+        
+        <visual name="floor_tile_29_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_30">
+      <static>true</static>
+      <pose>-5.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_30_link">
+        
+        <visual name="floor_tile_30_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_31">
+      <static>true</static>
+      <pose>-5.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_31_link">
+        
+        <visual name="floor_tile_31_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_32">
+      <static>true</static>
+      <pose>-5.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_32_link">
+        
+        <visual name="floor_tile_32_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_33">
+      <static>true</static>
+      <pose>-5.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_33_link">
+        
+        <visual name="floor_tile_33_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_34">
+      <static>true</static>
+      <pose>-5.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_34_link">
+        
+        <visual name="floor_tile_34_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_35">
+      <static>true</static>
+      <pose>-5.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_35_link">
+        
+        <visual name="floor_tile_35_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_36">
+      <static>true</static>
+      <pose>-3.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_36_link">
+        
+        <visual name="floor_tile_36_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_37">
+      <static>true</static>
+      <pose>-3.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_37_link">
+        
+        <visual name="floor_tile_37_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_38">
+      <static>true</static>
+      <pose>-3.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_38_link">
+        
+        <visual name="floor_tile_38_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_39">
+      <static>true</static>
+      <pose>-3.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_39_link">
+        
+        <visual name="floor_tile_39_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_40">
+      <static>true</static>
+      <pose>-3.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_40_link">
+        
+        <visual name="floor_tile_40_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_41">
+      <static>true</static>
+      <pose>-3.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_41_link">
+        
+        <visual name="floor_tile_41_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_42">
+      <static>true</static>
+      <pose>-3.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_42_link">
+        
+        <visual name="floor_tile_42_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_43">
+      <static>true</static>
+      <pose>-3.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_43_link">
+        
+        <visual name="floor_tile_43_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_44">
+      <static>true</static>
+      <pose>-3.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_44_link">
+        
+        <visual name="floor_tile_44_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_45">
+      <static>true</static>
+      <pose>-1.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_45_link">
+        
+        <visual name="floor_tile_45_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_46">
+      <static>true</static>
+      <pose>-1.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_46_link">
+        
+        <visual name="floor_tile_46_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_47">
+      <static>true</static>
+      <pose>-1.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_47_link">
+        
+        <visual name="floor_tile_47_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_48">
+      <static>true</static>
+      <pose>-1.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_48_link">
+        
+        <visual name="floor_tile_48_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_49">
+      <static>true</static>
+      <pose>-1.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_49_link">
+        
+        <visual name="floor_tile_49_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_50">
+      <static>true</static>
+      <pose>-1.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_50_link">
+        
+        <visual name="floor_tile_50_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_51">
+      <static>true</static>
+      <pose>-1.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_51_link">
+        
+        <visual name="floor_tile_51_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_52">
+      <static>true</static>
+      <pose>-1.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_52_link">
+        
+        <visual name="floor_tile_52_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_53">
+      <static>true</static>
+      <pose>-1.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_53_link">
+        
+        <visual name="floor_tile_53_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_54">
+      <static>true</static>
+      <pose>1.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_54_link">
+        
+        <visual name="floor_tile_54_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_55">
+      <static>true</static>
+      <pose>1.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_55_link">
+        
+        <visual name="floor_tile_55_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_56">
+      <static>true</static>
+      <pose>1.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_56_link">
+        
+        <visual name="floor_tile_56_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_57">
+      <static>true</static>
+      <pose>1.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_57_link">
+        
+        <visual name="floor_tile_57_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_58">
+      <static>true</static>
+      <pose>1.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_58_link">
+        
+        <visual name="floor_tile_58_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_59">
+      <static>true</static>
+      <pose>1.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_59_link">
+        
+        <visual name="floor_tile_59_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_60">
+      <static>true</static>
+      <pose>1.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_60_link">
+        
+        <visual name="floor_tile_60_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_61">
+      <static>true</static>
+      <pose>1.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_61_link">
+        
+        <visual name="floor_tile_61_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_62">
+      <static>true</static>
+      <pose>1.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_62_link">
+        
+        <visual name="floor_tile_62_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_63">
+      <static>true</static>
+      <pose>3.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_63_link">
+        
+        <visual name="floor_tile_63_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_64">
+      <static>true</static>
+      <pose>3.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_64_link">
+        
+        <visual name="floor_tile_64_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_65">
+      <static>true</static>
+      <pose>3.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_65_link">
+        
+        <visual name="floor_tile_65_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_66">
+      <static>true</static>
+      <pose>3.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_66_link">
+        
+        <visual name="floor_tile_66_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_67">
+      <static>true</static>
+      <pose>3.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_67_link">
+        
+        <visual name="floor_tile_67_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_68">
+      <static>true</static>
+      <pose>3.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_68_link">
+        
+        <visual name="floor_tile_68_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_69">
+      <static>true</static>
+      <pose>3.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_69_link">
+        
+        <visual name="floor_tile_69_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_70">
+      <static>true</static>
+      <pose>3.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_70_link">
+        
+        <visual name="floor_tile_70_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_71">
+      <static>true</static>
+      <pose>3.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_71_link">
+        
+        <visual name="floor_tile_71_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_72">
+      <static>true</static>
+      <pose>5.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_72_link">
+        
+        <visual name="floor_tile_72_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_73">
+      <static>true</static>
+      <pose>5.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_73_link">
+        
+        <visual name="floor_tile_73_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_74">
+      <static>true</static>
+      <pose>5.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_74_link">
+        
+        <visual name="floor_tile_74_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_75">
+      <static>true</static>
+      <pose>5.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_75_link">
+        
+        <visual name="floor_tile_75_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_76">
+      <static>true</static>
+      <pose>5.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_76_link">
+        
+        <visual name="floor_tile_76_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_77">
+      <static>true</static>
+      <pose>5.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_77_link">
+        
+        <visual name="floor_tile_77_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_78">
+      <static>true</static>
+      <pose>5.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_78_link">
+        
+        <visual name="floor_tile_78_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_79">
+      <static>true</static>
+      <pose>5.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_79_link">
+        
+        <visual name="floor_tile_79_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_80">
+      <static>true</static>
+      <pose>5.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_80_link">
+        
+        <visual name="floor_tile_80_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_81">
+      <static>true</static>
+      <pose>7.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_81_link">
+        
+        <visual name="floor_tile_81_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_82">
+      <static>true</static>
+      <pose>7.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_82_link">
+        
+        <visual name="floor_tile_82_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_83">
+      <static>true</static>
+      <pose>7.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_83_link">
+        
+        <visual name="floor_tile_83_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_84">
+      <static>true</static>
+      <pose>7.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_84_link">
+        
+        <visual name="floor_tile_84_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_85">
+      <static>true</static>
+      <pose>7.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_85_link">
+        
+        <visual name="floor_tile_85_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_86">
+      <static>true</static>
+      <pose>7.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_86_link">
+        
+        <visual name="floor_tile_86_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_87">
+      <static>true</static>
+      <pose>7.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_87_link">
+        
+        <visual name="floor_tile_87_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_88">
+      <static>true</static>
+      <pose>7.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_88_link">
+        
+        <visual name="floor_tile_88_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_89">
+      <static>true</static>
+      <pose>7.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_89_link">
+        
+        <visual name="floor_tile_89_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_90">
+      <static>true</static>
+      <pose>9.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_90_link">
+        
+        <visual name="floor_tile_90_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_91">
+      <static>true</static>
+      <pose>9.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_91_link">
+        
+        <visual name="floor_tile_91_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_92">
+      <static>true</static>
+      <pose>9.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_92_link">
+        
+        <visual name="floor_tile_92_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_93">
+      <static>true</static>
+      <pose>9.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_93_link">
+        
+        <visual name="floor_tile_93_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_94">
+      <static>true</static>
+      <pose>9.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_94_link">
+        
+        <visual name="floor_tile_94_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_95">
+      <static>true</static>
+      <pose>9.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_95_link">
+        
+        <visual name="floor_tile_95_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_96">
+      <static>true</static>
+      <pose>9.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_96_link">
+        
+        <visual name="floor_tile_96_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_97">
+      <static>true</static>
+      <pose>9.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_97_link">
+        
+        <visual name="floor_tile_97_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_98">
+      <static>true</static>
+      <pose>9.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_98_link">
+        
+        <visual name="floor_tile_98_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_99">
+      <static>true</static>
+      <pose>11.0 -8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_99_link">
+        
+        <visual name="floor_tile_99_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_100">
+      <static>true</static>
+      <pose>11.0 -6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_100_link">
+        
+        <visual name="floor_tile_100_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_101">
+      <static>true</static>
+      <pose>11.0 -4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_101_link">
+        
+        <visual name="floor_tile_101_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_102">
+      <static>true</static>
+      <pose>11.0 -2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_102_link">
+        
+        <visual name="floor_tile_102_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_103">
+      <static>true</static>
+      <pose>11.0 0.0 0.002 0 0 0</pose>
+      <link name="floor_tile_103_link">
+        
+        <visual name="floor_tile_103_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_104">
+      <static>true</static>
+      <pose>11.0 2.0 0.002 0 0 0</pose>
+      <link name="floor_tile_104_link">
+        
+        <visual name="floor_tile_104_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_105">
+      <static>true</static>
+      <pose>11.0 4.0 0.002 0 0 0</pose>
+      <link name="floor_tile_105_link">
+        
+        <visual name="floor_tile_105_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_106">
+      <static>true</static>
+      <pose>11.0 6.0 0.002 0 0 0</pose>
+      <link name="floor_tile_106_link">
+        
+        <visual name="floor_tile_106_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.50 0.50 1</ambient>
+            <diffuse>0.64 0.64 0.64 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="floor_tile_107">
+      <static>true</static>
+      <pose>11.0 8.0 0.002 0 0 0</pose>
+      <link name="floor_tile_107_link">
+        
+        <visual name="floor_tile_107_visual">
+          <geometry>
+            <box>
+              <size>2.0 2.0 0.01</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.57 0.57 0.57 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="yellow_lane_center">
+      <static>true</static>
+      <pose>0 0 0.018 0 0 0</pose>
+      <link name="yellow_lane_center_link">
+        
+        <visual name="yellow_lane_center_visual">
+          <geometry>
+            <box>
+              <size>28 0.08 0.012</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.62 0.52 0.08 1</ambient>
+            <diffuse>0.78 0.66 0.12 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="yellow_lane_top">
+      <static>true</static>
+      <pose>0 3.2 0.018 0 0 0</pose>
+      <link name="yellow_lane_top_link">
+        
+        <visual name="yellow_lane_top_visual">
+          <geometry>
+            <box>
+              <size>28 0.08 0.012</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.62 0.52 0.08 1</ambient>
+            <diffuse>0.78 0.66 0.12 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="yellow_lane_bottom">
+      <static>true</static>
+      <pose>0 -3.2 0.018 0 0 0</pose>
+      <link name="yellow_lane_bottom_link">
+        
+        <visual name="yellow_lane_bottom_visual">
+          <geometry>
+            <box>
+              <size>28 0.08 0.012</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.62 0.52 0.08 1</ambient>
+            <diffuse>0.78 0.66 0.12 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="yellow_lane_vertical">
+      <static>true</static>
+      <pose>12 0 0.018 0 0 0</pose>
+      <link name="yellow_lane_vertical_link">
+        
+        <visual name="yellow_lane_vertical_visual">
+          <geometry>
+            <box>
+              <size>0.08 20 0.012</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.62 0.52 0.08 1</ambient>
+            <diffuse>0.78 0.66 0.12 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_start_zone">
+      <static>true</static>
+      <pose>-13 -8 0.022 0 0 0</pose>
+      <link name="warehouse_start_zone_link">
+        
+        <visual name="warehouse_start_zone_visual">
+          <geometry>
+            <box>
+              <size>3.0 2.2 0.012</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.18 0.45 0.62 1</ambient>
+            <diffuse>0.26 0.58 0.76 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_back">
+      <static>true</static>
+      <pose>0 12 1.4 0 0 0</pose>
+      <link name="warehouse_wall_back_link">
+        
+        <collision name="warehouse_wall_back_collision">
+          <geometry>
+            <box>
+              <size>32 0.25 2.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="warehouse_wall_back_visual">
+          <geometry>
+            <box>
+              <size>32 0.25 2.8</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.59 0.60 1</ambient>
+            <diffuse>0.72 0.73 0.74 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_front">
+      <static>true</static>
+      <pose>0 -12 1.4 0 0 0</pose>
+      <link name="warehouse_wall_front_link">
+        
+        <collision name="warehouse_wall_front_collision">
+          <geometry>
+            <box>
+              <size>32 0.25 2.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="warehouse_wall_front_visual">
+          <geometry>
+            <box>
+              <size>32 0.25 2.8</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.59 0.60 1</ambient>
+            <diffuse>0.72 0.73 0.74 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_right">
+      <static>true</static>
+      <pose>16 0 1.4 0 0 0</pose>
+      <link name="warehouse_wall_right_link">
+        
+        <collision name="warehouse_wall_right_collision">
+          <geometry>
+            <box>
+              <size>0.25 24 2.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="warehouse_wall_right_visual">
+          <geometry>
+            <box>
+              <size>0.25 24 2.8</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.59 0.60 1</ambient>
+            <diffuse>0.72 0.73 0.74 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_left">
+      <static>true</static>
+      <pose>-16 0 1.4 0 0 0</pose>
+      <link name="warehouse_wall_left_link">
+        
+        <collision name="warehouse_wall_left_collision">
+          <geometry>
+            <box>
+              <size>0.25 24 2.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="warehouse_wall_left_visual">
+          <geometry>
+            <box>
+              <size>0.25 24 2.8</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.59 0.60 1</ambient>
+            <diffuse>0.72 0.73 0.74 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_a1">
+      <static>true</static>
+      <pose>-7 5 0 0 0 0.0</pose>
+      <link name="warehouse_rack_a1_link">
+        
+        <collision name="warehouse_rack_a1_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_a1_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a1_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a1_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a1_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_a1_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a1_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="warehouse_rack_a2">
+      <static>true</static>
+      <pose>5 5 0 0 0 0.0</pose>
+      <link name="warehouse_rack_a2_link">
+        
+        <collision name="warehouse_rack_a2_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_a2_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a2_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a2_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_a2_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_a2_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_a2_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="warehouse_rack_b1">
+      <static>true</static>
+      <pose>-7 0 0 0 0 0.0</pose>
+      <link name="warehouse_rack_b1_link">
+        
+        <collision name="warehouse_rack_b1_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_b1_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b1_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b1_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b1_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_b1_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b1_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="warehouse_rack_b2">
+      <static>true</static>
+      <pose>5 0 0 0 0 0.0</pose>
+      <link name="warehouse_rack_b2_link">
+        
+        <collision name="warehouse_rack_b2_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_b2_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b2_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b2_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_b2_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_b2_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_b2_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="warehouse_rack_c1">
+      <static>true</static>
+      <pose>-7 -5 0 0 0 0.0</pose>
+      <link name="warehouse_rack_c1_link">
+        
+        <collision name="warehouse_rack_c1_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_c1_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c1_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c1_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c1_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_c1_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c1_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="warehouse_rack_c2">
+      <static>true</static>
+      <pose>5 -5 0 0 0 0.0</pose>
+      <link name="warehouse_rack_c2_link">
+        
+        <collision name="warehouse_rack_c2_collision">
+          <geometry>
+            <box>
+              <size>6.8 0.65 2.0</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="warehouse_rack_c2_scan_panel_front">
+          <pose>0 -0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c2_scan_panel_back">
+          <pose>0 0.36 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.12 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c2_scan_panel_left">
+          <pose>-3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <visual name="warehouse_rack_c2_scan_panel_right">
+          <pose>3.4 0 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.72 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.28 0.30 0.32 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+    
+        <visual name="warehouse_rack_c2_shelf_0">
+          <pose>0 0 0.35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_shelf_1">
+          <pose>0 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_shelf_2">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.55 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.58 0.60 0.62 1</ambient>
+            <diffuse>0.70 0.72 0.74 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_0">
+          <pose>-3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_1">
+          <pose>-3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_2">
+          <pose>0.0 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_3">
+          <pose>0.0 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_4">
+          <pose>3.25 -0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_post_5">
+          <pose>3.25 0.28 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 2.0</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.22 0.24 0.27 1</ambient>
+            <diffuse>0.36 0.39 0.43 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_stored_box_0">
+          <pose>-2.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_stored_box_1">
+          <pose>-1.5 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_stored_box_2">
+          <pose>-0.4 0.0 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.65 0.38 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.56 0.43 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_stored_box_3">
+          <pose>1.0 0.0 1.18 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.35 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.64 0.47 0.27 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="warehouse_rack_c2_stored_box_4">
+          <pose>2.2 0.0 1.78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.4 0.35</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.73 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+
+    <model name="wood_pallet_1">
+      <static>true</static>
+      <pose>12 7 0 0 0 0.0</pose>
+      <link name="wood_pallet_1_link">
+        <collision name="wood_pallet_1_collision">
+          <geometry>
+            <box>
+              <size>1.2 0.9 0.18</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="wood_pallet_1_top_plank_0">
+          <pose>0 -0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_1_top_plank_1">
+          <pose>0 0.0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_1_top_plank_2">
+          <pose>0 0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_1_support_0">
+          <pose>-0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_1_support_1">
+          <pose>0.0 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_1_support_2">
+          <pose>0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+    
+    <model name="wood_pallet_2">
+      <static>true</static>
+      <pose>12 -6 0 0 0 0.4</pose>
+      <link name="wood_pallet_2_link">
+        <collision name="wood_pallet_2_collision">
+          <geometry>
+            <box>
+              <size>1.2 0.9 0.18</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="wood_pallet_2_top_plank_0">
+          <pose>0 -0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_2_top_plank_1">
+          <pose>0 0.0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_2_top_plank_2">
+          <pose>0 0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_2_support_0">
+          <pose>-0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_2_support_1">
+          <pose>0.0 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_2_support_2">
+          <pose>0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+    
+    <model name="wood_pallet_3">
+      <static>true</static>
+      <pose>-13 6 0 0 0 -0.3</pose>
+      <link name="wood_pallet_3_link">
+        <collision name="wood_pallet_3_collision">
+          <geometry>
+            <box>
+              <size>1.2 0.9 0.18</size>
+            </box>
+          </geometry>
+        </collision>
+    
+        <visual name="wood_pallet_3_top_plank_0">
+          <pose>0 -0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_3_top_plank_1">
+          <pose>0 0.0 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_3_top_plank_2">
+          <pose>0 0.35 0.16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.12 0.08</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.28 0.14 1</ambient>
+            <diffuse>0.56 0.38 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_3_support_0">
+          <pose>-0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_3_support_1">
+          <pose>0.0 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+        <visual name="wood_pallet_3_support_2">
+          <pose>0.45 0 0.07 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.85 0.10</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.34 0.22 0.12 1</ambient>
+            <diffuse>0.48 0.31 0.17 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        
+      </link>
+    </model>
+    
+    <model name="pallet_box_1">
+      <static>true</static>
+
+      <link name="pallet_box_1_link">
+
+        <!-- Colisión principal para que el LiDAR detecte el objeto desde abajo -->
+        <collision name="pallet_box_1_detection_collision">
+          <pose>12 7 0.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.25 0.95 1.1</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Visual real de la caja -->
+        <visual name="pallet_box_1_visual_box">
+          <pose>12 7 0.72 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.9 0.9</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.48 0.34 0.18 1</ambient>
+            <diffuse>0.66 0.48 0.29 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <!-- Panel visual bajito/discreto para que se entienda que hay obstáculo -->
+        <visual name="pallet_box_1_detection_panel_visual">
+          <pose>12 7 0.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.25 0.95 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.32 0.22 1</ambient>
+            <diffuse>0.54 0.40 0.26 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="pallet_box_2">
+      <static>true</static>
+
+      <link name="pallet_box_2_link">
+
+        <!-- Colisión principal para que el LiDAR detecte el objeto desde abajo -->
+        <collision name="pallet_box_2_detection_collision">
+          <pose>12 -6 0.55 0 0 0.4</pose>
+          <geometry>
+            <box>
+              <size>1.35 0.95 1.1</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Visual real de la caja -->
+        <visual name="pallet_box_2_visual_box">
+          <pose>12 -6 0.70 0 0 0.4</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.85 0.85</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.57 0.40 0.22 1</ambient>
+            <diffuse>0.74 0.54 0.33 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <!-- Panel visual bajito/discreto para que se entienda que hay obstáculo -->
+        <visual name="pallet_box_2_detection_panel_visual">
+          <pose>12 -6 0.55 0 0 0.4</pose>
+          <geometry>
+            <box>
+              <size>1.35 0.95 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.32 0.22 1</ambient>
+            <diffuse>0.54 0.40 0.26 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="pallet_box_3">
+      <static>true</static>
+
+      <link name="pallet_box_3_link">
+
+        <!-- Colisión principal para que el LiDAR detecte el objeto desde abajo -->
+        <collision name="pallet_box_3_detection_collision">
+          <pose>-13 6 0.45 0 0 -0.3</pose>
+          <geometry>
+            <box>
+              <size>1.0 1.0 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Visual real de la caja -->
+        <visual name="pallet_box_3_visual_box">
+          <pose>-13 6 0.55 0 0 -0.3</pose>
+          <geometry>
+            <box>
+              <size>0.9 0.9 0.65</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.31 0.20 1</ambient>
+            <diffuse>0.58 0.43 0.28 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+        <!-- Panel visual bajito/discreto para que se entienda que hay obstáculo -->
+        <visual name="pallet_box_3_detection_panel_visual">
+          <pose>-13 6 0.45 0 0 -0.3</pose>
+          <geometry>
+            <box>
+              <size>1.0 1.0 0.9</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.42 0.32 0.22 1</ambient>
+            <diffuse>0.54 0.40 0.26 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+
+      </link>
+    </model>
+
+    <model name="loose_box_1">
+      <static>true</static>
+      <pose>-10 -8 0.3 0 0 0.2</pose>
+      <link name="loose_box_1_link">
+        
+        <collision name="loose_box_1_collision">
+          <geometry>
+            <box>
+              <size>0.9 0.8 1.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="loose_box_1_visual">
+          <geometry>
+            <box>
+              <size>0.9 0.8 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.52 0.36 0.18 1</ambient>
+            <diffuse>0.70 0.50 0.28 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="loose_box_2">
+      <static>true</static>
+      <pose>10 1.5 0.25 0 0 -0.4</pose>
+      <link name="loose_box_2_link">
+        
+        <collision name="loose_box_2_collision">
+          <geometry>
+            <box>
+              <size>0.9 0.8 1.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="loose_box_2_visual">
+          <geometry>
+            <box>
+              <size>0.9 0.8 1.1</size>
+            </box>
+          </geometry>
+          
+          <material>
+            <ambient>0.50 0.34 0.18 1</ambient>
+            <diffuse>0.68 0.48 0.26 1</diffuse>
+            <specular>0.06 0.06 0.06 1</specular>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

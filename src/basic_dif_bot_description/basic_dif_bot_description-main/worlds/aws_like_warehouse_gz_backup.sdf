@@ -1,0 +1,203 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="aws_like_warehouse_world">
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gravity>0 0 -9.81</gravity>
+
+    <light type="directional" name="warehouse_sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.5 0.2 -1.0</direction>
+    </light>
+
+    <model name="warehouse_floor">
+      <static>true</static>
+      <link name="warehouse_floor_link">
+        <collision name="warehouse_floor_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>32 24</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="warehouse_floor_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>32 24</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.55 1</ambient>
+            <diffuse>0.55 0.55 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_back">
+      <static>true</static>
+      <pose>0 12 1.25 0 0 0</pose>
+      <link name="warehouse_wall_back_link">
+        <collision name="warehouse_wall_back_collision">
+          <geometry><box><size>32 0.25 2.5</size></box></geometry>
+        </collision>
+        <visual name="warehouse_wall_back_visual">
+          <geometry><box><size>32 0.25 2.5</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_front">
+      <static>true</static>
+      <pose>0 -12 1.25 0 0 0</pose>
+      <link name="warehouse_wall_front_link">
+        <collision name="warehouse_wall_front_collision">
+          <geometry><box><size>32 0.25 2.5</size></box></geometry>
+        </collision>
+        <visual name="warehouse_wall_front_visual">
+          <geometry><box><size>32 0.25 2.5</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_right">
+      <static>true</static>
+      <pose>16 0 1.25 0 0 0</pose>
+      <link name="warehouse_wall_right_link">
+        <collision name="warehouse_wall_right_collision">
+          <geometry><box><size>0.25 24 2.5</size></box></geometry>
+        </collision>
+        <visual name="warehouse_wall_right_visual">
+          <geometry><box><size>0.25 24 2.5</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_wall_left">
+      <static>true</static>
+      <pose>-16 0 1.25 0 0 0</pose>
+      <link name="warehouse_wall_left_link">
+        <collision name="warehouse_wall_left_collision">
+          <geometry><box><size>0.25 24 2.5</size></box></geometry>
+        </collision>
+        <visual name="warehouse_wall_left_visual">
+          <geometry><box><size>0.25 24 2.5</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Estanterías tipo bodega, con pasillos amplios -->
+    <model name="warehouse_rack_a1">
+      <static>true</static>
+      <pose>-7 5 1.0 0 0 0</pose>
+      <link name="warehouse_rack_a1_link">
+        <collision name="warehouse_rack_a1_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_a1_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_a2">
+      <static>true</static>
+      <pose>5 5 1.0 0 0 0</pose>
+      <link name="warehouse_rack_a2_link">
+        <collision name="warehouse_rack_a2_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_a2_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_b1">
+      <static>true</static>
+      <pose>-7 0 1.0 0 0 0</pose>
+      <link name="warehouse_rack_b1_link">
+        <collision name="warehouse_rack_b1_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_b1_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_b2">
+      <static>true</static>
+      <pose>5 0 1.0 0 0 0</pose>
+      <link name="warehouse_rack_b2_link">
+        <collision name="warehouse_rack_b2_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_b2_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_c1">
+      <static>true</static>
+      <pose>-7 -5 1.0 0 0 0</pose>
+      <link name="warehouse_rack_c1_link">
+        <collision name="warehouse_rack_c1_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_c1_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_rack_c2">
+      <static>true</static>
+      <pose>5 -5 1.0 0 0 0</pose>
+      <link name="warehouse_rack_c2_link">
+        <collision name="warehouse_rack_c2_collision">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_rack_c2_visual">
+          <geometry><box><size>7 0.55 2.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_box_1">
+      <static>true</static>
+      <pose>12 7 0.5 0 0 0</pose>
+      <link name="warehouse_box_1_link">
+        <collision name="warehouse_box_1_collision">
+          <geometry><box><size>1.4 1.2 1.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_box_1_visual">
+          <geometry><box><size>1.4 1.2 1.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_box_2">
+      <static>true</static>
+      <pose>12 -6 0.5 0 0 0.4</pose>
+      <link name="warehouse_box_2_link">
+        <collision name="warehouse_box_2_collision">
+          <geometry><box><size>1.6 1.0 1.0</size></box></geometry>
+        </collision>
+        <visual name="warehouse_box_2_visual">
+          <geometry><box><size>1.6 1.0 1.0</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

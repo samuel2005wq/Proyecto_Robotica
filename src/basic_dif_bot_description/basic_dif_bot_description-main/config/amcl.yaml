@@ -1,0 +1,70 @@
+amcl:
+  ros__parameters:
+    use_sim_time: true
+
+    # Frames
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+
+    # Tópico del LiDAR
+    scan_topic: /scan
+
+    # Modelo de movimiento para robot diferencial
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+
+    # Partículas
+    min_particles: 500
+    max_particles: 2000
+    kld_err: 0.05
+    kld_z: 0.99
+
+    # Actualización por movimiento
+    update_min_d: 0.05
+    update_min_a: 0.05
+    resample_interval: 1
+
+    # Parámetros del láser
+    laser_model_type: likelihood_field
+    laser_max_range: 20.0
+    laser_min_range: 0.1
+    max_beams: 60
+    z_hit: 0.5
+    z_short: 0.05
+    z_max: 0.05
+    z_rand: 0.5
+    sigma_hit: 0.2
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 2.0
+
+    # Ruido de odometría
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+
+    # Transformaciones
+    transform_tolerance: 1.0
+    tf_broadcast: true
+
+    # Pose inicial aproximada
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: "/home/samu/dif_bot_ws/mi_mapa_true.yaml"
+
+lifecycle_manager_localization:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names:
+      - map_server
+      - amcl
